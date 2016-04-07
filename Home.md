@@ -1,0 +1,39 @@
+Welcome to the Socket wiki!
+[https://github.com/dora-BYR/Socket/wiki/_new](https://github.com/dora-BYR/Socket/wiki/_new)
+
+#Usages
+##Sample for server
+void LTest::startServer()
+    {
+        LLOG("启动服务端...");
+        bool bIsStart = false;
+        // 创建服务端socket
+        LSocketTypeInfo typeInfo(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+        auto serverSocket = LServerSocket::create(&typeInfo);
+        // 绑定地址
+        LAddressInfo addrInfo("127.0.0.1", 12580);
+        serverSocket->bindTarget(&addrInfo);
+        // 开启监听, 最大等待队列长度设置为10
+        serverSocket->listenTarget(10);
+        // 开始接收
+        LAddressInfo info;
+        while(true)
+        {
+            if (!bIsStart)
+            {
+                LLOG("服务端启动成功");
+            }
+            SOCKET_TYPE socket = serverSocket->acceptTarget(&info);
+            if (socket != L_INVALID_SOCKET)
+            {
+                bIsStart = true;
+                LLOG("成功收到客户端的连接, ID = %d", (int)socket);
+                // 向客户端发送欢迎数据
+                std::string data = "dora, 欢迎回来!";
+                serverSocket->sendData(socket, data.c_str());
+                LLOG("向客户端发送数据: %s", data.c_str());
+            }
+        }
+    }
+
+##Sample for client
