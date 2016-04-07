@@ -2,6 +2,8 @@ Welcome to the Socket wiki!
 [https://github.com/dora-BYR/Socket/wiki/_new](https://github.com/dora-BYR/Socket/wiki/_new)
 
 #Usages
+Please see LTest.cpp
+
 ##Sample for server
 void LTest::startServer()
     {
