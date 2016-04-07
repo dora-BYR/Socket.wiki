@@ -37,3 +37,56 @@ void LTest::startServer()
     }
 
 ##Sample for client
+`void LTest::startCliennt()`
+    `{`
+        `LLOG("启动客户端...");`
+        `bool bIsStart = false;`
+        `// 创建服务端socket`
+        `LSocketTypeInfo typeInfo(AF_INET, SOCK_STREAM, IPPROTO_TCP);`
+        `auto clientSocket = LClientSocket::create(&typeInfo);`
+        `// 连接服务器`
+        `LAddressInfo addrInfo("127.0.0.1", 12580);`
+        `int ret = clientSocket->connectServer(&addrInfo);`
+        `if (ret == 0)`
+        `{`
+            `char buf[READ_BUFFER_SIZE] = {0};`
+            `while (true)`
+            `{`
+                `memset(buf, NULL, sizeof(buf));`
+                `// 开始接收数据`
+                `ret = clientSocket->recvData(buf);`
+                `if (ret > 0)`
+                `{`
+                    `LLOG("收到服务端数据:%s", buf);`
+                `}`
+            `}`
+        `}`
+
+    `}`
+
+`void LTest::startCliennt()
+    {
+        LLOG("启动客户端...");
+        bool bIsStart = false;
+        // 创建服务端socket
+        LSocketTypeInfo typeInfo(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+        auto clientSocket = LClientSocket::create(&typeInfo);
+        // 连接服务器
+        LAddressInfo addrInfo("127.0.0.1", 12580);
+        int ret = clientSocket->connectServer(&addrInfo);
+        if (ret == 0)
+        {
+            char buf[READ_BUFFER_SIZE] = {0};
+            while (true)
+            {
+                memset(buf, NULL, sizeof(buf));
+                // 开始接收数据
+                ret = clientSocket->recvData(buf);
+                if (ret > 0)
+                {
+                    LLOG("收到服务端数据:%s", buf);
+                }
+            }
+        }
+
+    }`
